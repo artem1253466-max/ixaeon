@@ -66,12 +66,13 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;height:76px;display:flex;a
  .unified .founder p{font-size:14px}
 }
 
-/* v1.5 — desktop tile joins and founder link */
+/* v1.6 — continuous diagonal joins, mirrored lower artwork */
 @media(min-width:701px){
- .tiles{--tile-slant:3.5vw;gap:0}
- .tile{clip-path:polygon(var(--tile-slant) 0,100% 0,calc(100% - var(--tile-slant)) 100%,0 100%)}
- .tile:nth-child(2n){margin-left:calc(-1 * var(--tile-slant));clip-path:polygon(var(--tile-slant) 0,100% 0,100% 100%,0 100%)}
- .tile:nth-child(n+3){transform:translateX(calc(-1 * var(--tile-slant)))}
+ .tiles{--tile-slant:3.5vw;gap:0;grid-auto-rows:1fr;padding-right:var(--tile-slant);transform:none;margin-left:var(--tile-slant)}
+ .tile,.tile:nth-child(2n){width:calc(100% + var(--tile-slant));margin-left:0;clip-path:polygon(var(--tile-slant) 0,100% 0,calc(100% - var(--tile-slant)) 100%,0 100%);transform:none;padding-left:calc(var(--tile-slant) + 2vw);padding-right:calc(var(--tile-slant) + 2vw)}
+ .tile:nth-child(n+3){transform:translateX(calc(-1 * var(--tile-slant)));background:none;text-align:right}
+ .tile:nth-child(n+3):before{background:linear-gradient(90deg,#0009,transparent 80%),var(--art) center/cover no-repeat;transform:scaleX(-1)}
+ .tile:nth-child(n+3) p{margin-left:auto}
 }
 </style></head><body>
 <header><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" hidden><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
