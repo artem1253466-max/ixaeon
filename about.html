@@ -94,6 +94,24 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;height:76px;display:flex;a
  .tile h3{font-size:clamp(16px,4.7vw,29px);line-height:1.02;margin-bottom:8px;overflow-wrap:normal}
  .tile p{font-size:clamp(10px,2.9vw,15px);line-height:1.35;max-width:100%;margin:0}
 }
+
+/* v1.8 — approved mobile opening only; desktop untouched */
+@media(max-width:700px){
+ .unified{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-height:clamp(390px,105vw,620px);padding:76px 0 24px;background-size:auto 100%;background-position:34% center;position:relative}
+ .unified:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,9,.94) 0%,rgba(5,6,9,.82) 32%,rgba(5,6,9,.45) 49%,transparent 66%);pointer-events:none;z-index:0}
+ .unified .hero,.unified .founder{width:56%;padding:0 0 0 6vw;background:none;margin:0;align-self:flex-start;z-index:1}
+ .unified .hero h1{font-size:clamp(35px,10.6vw,65px);line-height:.98;letter-spacing:-.045em}
+ .unified .hero h1 span{font-size:clamp(14px,4.7vw,27px);letter-spacing:.13em;margin-bottom:5px}
+ .unified .hero p,.unified .founder p{font-size:clamp(11px,3vw,16px);line-height:1.35;max-width:100%;margin-top:12px}
+ .unified .hero .rule{width:22px;margin-top:12px}
+ .unified .founder{margin-top:16px}
+ .unified .founder .eyebrow{font-size:clamp(9px,2.4vw,13px);letter-spacing:.14em}
+ .unified .founder .eyebrow:after{display:none}
+ .unified .founder h2{font-size:clamp(19px,5.2vw,34px);line-height:1.04;margin:6px 0 0}
+ 
+ .unified .founder p{margin-top:8px}
+ .unified .founder .more{font-size:clamp(9px,2.5vw,13px);margin-top:12px}
+}
 </style></head><body>
 <header><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" hidden><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
 <main><section class="panel unified"><div class="hero"><h1><span>ABOUT</span>IXÆON</h1><p>Независимая междисциплинарная культурная продюсерская платформа на стыке сценического искусства, медиа, музыки и визуальной культуры.</p><span class="rule"></span></div>
