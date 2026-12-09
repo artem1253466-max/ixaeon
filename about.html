@@ -74,6 +74,26 @@ header{position:fixed;top:0;left:0;right:0;z-index:10;height:76px;display:flex;a
  .tile:nth-child(n+3):before{background:linear-gradient(90deg,#0009,transparent 80%),var(--art) center/cover no-repeat;transform:scaleX(-1)}
  .tile:nth-child(n+3) p{margin-left:auto}
 }
+
+/* v1.7 — mobile opening and 2 × 2 approach grid only */
+@media(max-width:700px){
+ .unified{background-size:auto clamp(350px,105vw,540px);background-position:38% 64px;padding-top:64px}
+ .unified .hero{padding:clamp(150px,48vw,285px) 7vw 16px;background:linear-gradient(0deg,#080809 0%,#080809e8 25%,#08080970 55%,transparent 100%)}
+ .unified .hero h1{font-size:clamp(58px,17vw,90px)}
+ .unified .hero p{font-size:13px;line-height:1.45;max-width:92%;margin-top:12px}
+ .unified .hero .rule{margin-top:12px;width:28px}
+ .unified .founder{padding:4px 7vw 25px;background:#080809}
+ .unified .founder .eyebrow{font-size:10px;letter-spacing:.14em}
+ .unified .founder .eyebrow:after{margin:6px 0}
+ .unified .founder h2{font-size:clamp(23px,6.6vw,36px);line-height:1.05;margin:7px 0 8px}
+ .unified .founder p{font-size:12px;line-height:1.45;max-width:95%}
+ .unified .founder .more{font-size:10px;margin-top:12px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 -5vw;padding:0;transform:none}
+ .tile,.tile:nth-child(2n),.tile:nth-child(n+3){min-width:0;width:100%;min-height:clamp(195px,59vw,320px);margin:0;clip-path:none;transform:none;padding:14px 12px;display:flex;flex-direction:column;justify-content:flex-end;background-position:center;text-align:left}
+ .tile:before{background:linear-gradient(0deg,#000e 0%,#0009 38%,transparent 85%)}
+ .tile h3{font-size:clamp(16px,4.7vw,29px);line-height:1.02;margin-bottom:8px;overflow-wrap:normal}
+ .tile p{font-size:clamp(10px,2.9vw,15px);line-height:1.35;max-width:100%;margin:0}
+}
 </style></head><body>
 <header><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" hidden><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
 <main><section class="panel unified"><div class="hero"><h1><span>ABOUT</span>IXÆON</h1><p>Независимая междисциплинарная культурная продюсерская платформа на стыке сценического искусства, медиа, музыки и визуальной культуры.</p><span class="rule"></span></div>
