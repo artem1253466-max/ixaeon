@@ -1,9 +1,33 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scene — IXÆON</title><link rel="stylesheet" href="disciplines.css"><script defer src="artists.js"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js"></script><script defer src="profiles.js"></script><script defer src="disciplines.js"></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scene — IXÆON</title><link rel="stylesheet" href="disciplines.css"><script defer src="artists.js"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js"></script><script defer src="profiles.js"></script><script defer src="disciplines.js"></script>
+<style>
+/* About header — local Scene override; shared CSS and JS unchanged. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
+body[data-direction="scene"] .hero{padding-top:calc(2 * clamp(18px,2vw,32px) + clamp(28px,2.7vw,47px))}
+.site-header.about-header{position:fixed;top:0;left:0;right:0;z-index:10;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,70px);gap:0;background:transparent;transition:background .25s ease,backdrop-filter .25s ease;font:14px Manrope,Arial,sans-serif;color:#f0e9e3}
+.site-header.about-header.scrolled{background:rgba(0,0,0,.1);backdrop-filter:blur(4px)}
+.about-header .brand{display:flex;align-items:center;gap:20px;font:inherit;letter-spacing:normal}
+.about-header .brand img{width:62px;height:62px;object-fit:contain;border-radius:50%}
+.about-header .brand small{border-left:1px solid #ffffff26;padding-left:20px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;max-width:180px}
+.about-header .nav-button{display:block;background:none;border:0;letter-spacing:.16em;text-transform:uppercase;padding:14px 0;cursor:pointer}
+.about-header .nav-button span{margin-left:12px}
+.site-header.about-header nav{display:none;position:absolute;right:0;top:100%;width:min(420px,100vw);background:rgba(8,8,9,.93);border:1px solid #ffffff26;padding:24px clamp(20px,4vw,70px);box-shadow:0 20px 60px #0008;max-height:calc(100dvh - 76px);overflow:auto;font:14px Manrope,Arial,sans-serif;text-transform:none}
+.site-header.about-header nav.is-open{display:block}
+.site-header.about-header nav a{display:block;padding:13px 0;border-bottom:1px solid #ffffff26;font-size:16px}
+.site-header.about-header nav a[aria-current]:after{display:none}
+.about-header button:focus-visible,.about-header a:focus-visible{outline:2px solid #83b8d5;outline-offset:-4px}
+@media(max-width:700px){.site-header.about-header{height:64px}.about-header .brand img{width:52px;height:52px}.about-header .brand small{display:none}.site-header.about-header nav{max-height:calc(100dvh - 64px)}}
+</style>
+</head>
 <body data-direction="scene">
+<header class="site-header about-header"><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button nav-toggle" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Навигация"><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html" aria-current="page">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
 <main><section class="hero" aria-labelledby="direction-title">
-<header class="site-header"><a class="brand" href="index.html">IXÆON</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Навигация"><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html" aria-current="page">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
-<div class="hero-copy"><div class="eyebrow"><span>01</span> / DISCIPLINES</div><h1 id="direction-title">SCENE</h1><p class="tagline">Art in Oscillation</p><div class="small-rule" aria-hidden="true"></div><p class="description">Сценическое искусство на пересечении дисциплин, форм и смыслов. Пространство для новых авторов, идей и сценических языков.</p></div></section>
-<section class="people" aria-labelledby="people-title"><div class="people-art" aria-hidden="true"></div><div class="people-content"><div class="eyebrow"><span>02</span> / ЛЮДИ И ПРОЕКТЫ</div><h2 id="people-title">PEOPLE BEHIND <em>THE ART.</em></h2><div class="small-rule" aria-hidden="true"></div><div id="artist-list" class="artist-list" hidden></div><div id="empty-state" class="empty-state"><p>You’ll meet them soon.</p></div></div></section></main>
+<div class="hero-copy"><div class="eyebrow">01 / DISCIPLINES</div><h1 id="direction-title">SCENE</h1><p class="tagline">Art in Oscillation</p><div class="small-rule" aria-hidden="true"></div><p class="description">Сценическое искусство на пересечении дисциплин, форм и смыслов. Пространство для новых авторов, идей и сценических языков.</p></div></section>
+<section class="people" aria-labelledby="people-title"><div class="people-art" aria-hidden="true"></div><div class="people-content"><div class="eyebrow">02 / ЛЮДИ И ПРОЕКТЫ</div><h2 id="people-title">PEOPLE BEHIND <em>THE ART.</em></h2><div class="small-rule" aria-hidden="true"></div><div id="artist-list" class="artist-list" hidden></div><div id="empty-state" class="empty-state"><p>You’ll meet them soon.</p></div></div></section></main>
 
+<script>
+const sceneHeader = document.querySelector(".about-header");
+function syncSceneHeader(){sceneHeader.classList.toggle("scrolled",window.scrollY>10)}
+window.addEventListener("scroll",syncSceneHeader,{passive:true});syncSceneHeader();
+</script>
 </body></html>
