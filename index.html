@@ -10,7 +10,7 @@
 .ix-image-zoom{position:relative;isolation:isolate;overflow:hidden}
 .ix-image-zoom::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--zoom-image,none);background-size:var(--zoom-size,cover);background-position:var(--zoom-position,center);background-repeat:no-repeat;transform:scale(1);transition:transform .65s ease}
 .ix-image-zoom:hover::before{transform:scale(1.025)}
-@media(prefers-reduced-motion:reduce){.ix-image-zoom::before{transition:none!important}.ix-image-zoom:hover::before{transform:none}}
+/* Events v0.5: use the same reduced-motion rule as homepage panels. */
 
 /* IXÆON Events — approved transition modal v0.3 — standardized image-only hover. All other panels unchanged. */
 #eventDialog{width:min(1440px,94vw);max-width:94vw;max-height:94dvh;padding:clamp(18px,3vw,48px);overflow:auto;overscroll-behavior:contain;background:#080809 url('assets/events-stars.webp') center/cover no-repeat;border:1px solid #ffffff24;color:#f0e9e3}
