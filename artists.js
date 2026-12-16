@@ -1,6 +1,47 @@
-/* Постоянные ID уникальны внутри базы. directions: scene, media-art, music, visual-art.
-   Пример (не публикуется):
-   {id:'artist-001', directions:['scene'], name:'Имя Фамилия', specialization:'Хореограф',
-    description:'Краткое представление', biography:'Полная биография', image:'images/artists/artist-001.webp'}
-   Связи задаются только в projects.js через artistIds. */
-window.IXAEON_ARTISTS = [];
+// IXÆON — вымышленные данные только для тестирования.
+window.IXAEON_ARTISTS = [
+  {
+    "id": "demo-0",
+    "name": "Вера Речная",
+    "specialization": "Хореограф",
+    "directions": [
+      "scene"
+    ],
+    "description": "Исследует, как пауза меняет движение.",
+    "biography": "В работе над «После эха» Вера предложила танцовщикам повторить дуэт по памяти в полной тишине. Из расхождений в их движениях выросла финальная сцена.",
+    "image": "assets/scene.webp"
+  },
+  {
+    "id": "demo-1",
+    "name": "Лев Ветров",
+    "specialization": "Композитор",
+    "directions": [
+      "music"
+    ],
+    "description": "Собирает партитуры из звуков города.",
+    "biography": "Для «После эха» Лев записал шаги исполнителей на пустой сцене. В «Точке сборки» он передаёт ритм этих записей световой инсталляции.",
+    "image": "assets/music.webp"
+  },
+  {
+    "id": "demo-2",
+    "name": "Мира Северова",
+    "specialization": "Медиахудожница",
+    "directions": [
+      "media-art"
+    ],
+    "description": "Создаёт проекции, которые реагируют на звук.",
+    "biography": "В «Точке сборки» Мира связывает яркость проекции с громкостью шагов. Чем тише движется зритель, тем больше деталей проступает на стене.",
+    "image": "assets/media-art.webp"
+  },
+  {
+    "id": "demo-3",
+    "name": "Ян Озёрный",
+    "specialization": "Сценограф",
+    "directions": [
+      "visual-art"
+    ],
+    "description": "Работает с прозрачными тканями и отражениями.",
+    "biography": "Для «Точки сборки» Ян построил коридор из полупрозрачных полотен. С каждой точки обзора они складываются в разный рисунок.",
+    "image": "assets/visual-art.webp"
+  }
+];
