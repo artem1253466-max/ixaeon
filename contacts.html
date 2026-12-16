@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contacts — IXÆON</title><link rel="icon" href="assets/icon.webp"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400&family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet"><style>
+:root{--ink:#080809;--paper:#f0e9e3;--line:#ffffff26;--pad:clamp(20px,4vw,70px);--serif:'Cormorant Garamond',Georgia,serif}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #83b8d5;outline-offset:-4px}h1,h2,p{margin:0}header{position:fixed;top:0;left:0;right:0;z-index:10;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);background:transparent;transition:background .25s ease,backdrop-filter .25s ease}header.scrolled{background:rgba(0,0,0,.1);backdrop-filter:blur(4px)}.brand{display:flex;align-items:center;gap:20px}.brand img{width:62px;height:62px;object-fit:contain;border-radius:50%}.brand small{border-left:1px solid var(--line);padding-left:20px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;max-width:180px}.nav-button,.close{background:none;border:0;letter-spacing:.16em;text-transform:uppercase}.nav-button{padding:14px 0}.nav-button span{margin-left:12px}nav{position:absolute;right:0;top:100%;width:min(420px,100vw);background:rgba(8,8,9,.93);border:1px solid var(--line);padding:24px var(--pad);box-shadow:0 20px 60px #0008}nav a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}nav[hidden]{display:none}
+body{min-height:100svh;display:flex;flex-direction:column;background:#080607}
+body:before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#050405ef,#080506cc 26%,transparent 53%),url('assets/collaboration.webp') 60% center/cover no-repeat}
+nav{max-height:calc(100dvh - 76px);overflow:auto}
+main{margin:auto 0;padding:clamp(98px,15svh,200px) 8.4vw 7svh;font-size:clamp(15px,1.3vw,22px)}
+.kicker,.follow{letter-spacing:.32em;font-size:.78em}
+h1{font:400 clamp(65px,min(6vw,9svh),128px)/.87 var(--serif);margin:.27em 0 .23em}
+.intro{font-size:1.04em;line-height:1.45}
+address{font-style:normal;margin:1.45em 0 2.5em}
+address>*{display:flex;align-items:center;gap:1.35em;min-height:2.55em;width:fit-content}
+svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.follow{font-size:.68em}
+.social{display:flex;gap:.45em;margin:.55em 0 0 -.65em}
+.social a{display:grid;place-items:center;min-width:44px;min-height:44px;width:3em;height:3em}
+main a:hover{color:white;text-shadow:0 0 10px #fff9}
+footer{display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad) 3.5svh;font-size:clamp(10px,.8vw,15px);letter-spacing:.18em}
+footer a{font:400 2.4em var(--serif);letter-spacing:0}
+@media(max-width:700px){header{height:64px}.brand img{width:52px;height:52px}.brand small{display:none}
+body:before{background-position:center,56% center;background-image:linear-gradient(90deg,#060406fa,#070407ce 47%,#08040726 78%),url('assets/collaboration.webp')}
+main{padding:105px 6vw 42px;font-size:clamp(13px,3.55vw,16px)}h1{font-size:16vw}
+address>*{gap:.9em;min-height:44px}address{margin-bottom:1.8em}
+footer span{text-align:right;max-width:52%;font-size:9px;letter-spacing:.1em}}
+</style></head><body><header><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" hidden><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
+<main>
+<p class="kicker">LET’S CONNECT</p>
+<h1>GET IN<br>TOUCH</h1>
+<p class="intro">Мы открыты к новым идеям,<br>творческим союзам и диалогу.</p>
+<!-- Тестовые контакты. Перед запуском заменить адреса и телефон. -->
+<address>
+<a href="mailto:hello@ixaeon.example"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 8 9-8M3 18l6-6m6 0 6 6"/></svg>hello@ixaeon.example</a>
+<a href="tel:+70000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2l4 5-3 3q2 4 6 6l3-3 5 4-2 4C13 24 0 11 3 4Z"/></svg>+7 (000) 000-00-00</a>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23S4 14 4 10a8 8 0 1 1 16 0q0 4-8 13Z"/><circle cx="12" cy="10" r="3"/></svg>Санкт-Петербург, Россия</span>
+</address>
+<p class="follow">FOLLOW US　↗</p>
+<div class="social">
+<a href="https://t.me/" aria-label="Telegram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M2 11L22 3l-4 18-8-6 7-7-10 6-5-3m5 3 2 6 1-5m-1 5 4-3"/></svg></a>
+<a href="https://vk.com/" aria-label="ВКонтакте" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M1 5h4q1 6 5 9V7L9 5h5v8q4-3 5-8h4q-1 4-5 8 4 2 5 6h-4q-2-4-5-4v4Q4 20 1 5Z"/></svg></a>
+<a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.8" r=".65"/></svg></a>
+</div></main>
+<footer><a href="index.html">IXÆON</a><span>Independent interdisciplinary production</span></footer>
+<script>const header=document.querySelector('header');function syncHeader(){header.classList.toggle('scrolled',window.scrollY>0)}window.addEventListener('scroll',syncHeader,{passive:true});syncHeader();const nav=document.getElementById('navigation'),nb=document.getElementById('navButton');function closeNav(){nav.hidden=true;nb.setAttribute('aria-expanded','false')}nb.addEventListener('click',()=>{nav.hidden=!nav.hidden;nb.setAttribute('aria-expanded',String(!nav.hidden))});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!nb.contains(e.target))closeNav()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeNav()});</script></body></html>
