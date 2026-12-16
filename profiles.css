@@ -1,5 +1,5 @@
 /* Временное оформление профилей: не утверждённый визуал. */
-.ix-profile{width:min(760px,92vw);max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff30;background:#17151a;color:var(--ink,#eee0d5);padding:clamp(24px,4vw,56px)}
+.ix-profile{width:min(760px,92vw);max-height:85dvh;overflow:auto;overscroll-behavior:contain;border:1px solid #ffffff30;background:linear-gradient(#060b12bf,#080b11da),url("assets/events-stars.webp") center/cover,#090e15;color:var(--ink,#eee0d5);padding:clamp(24px,4vw,56px)}
 .ix-profile::backdrop{background:#000b;backdrop-filter:blur(7px)}
 .profile-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.profile-close{margin-left:auto;font-size:32px}.profile-close,.profile-back{background:none;border:0;cursor:pointer;color:inherit}.profile-body h2{width:auto;margin:12px 0 20px}.profile-kicker{color:var(--accent,#db6950);font-size:.8em;letter-spacing:.1em}.profile-image{display:block;width:100%;max-height:40vh;object-fit:cover}.profile-description{white-space:pre-line}.profile-body p{margin:12px 0;line-height:1.6}.profile-related{display:grid;gap:8px}.profile-link,.profile-project-link{display:block;padding:5px 0;text-decoration:underline;text-underline-offset:4px}.profile-link:hover,.profile-project-link:hover{color:var(--accent,#db6950)}
 /* IXÆON Events */
@@ -77,10 +77,23 @@ dialog.ix-profile:is(.ev-modal,.ix-artist){width:min(1080px,94vw);max-height:92d
 .ix-chapter[open]{background:linear-gradient(#050b14ed,#050b14a6),url('assets/bio-sky.webp') center/cover,#050b14}
 .ix-chapter>p.profile-description{padding:16px 6%;line-height:1.75}
 .ix-artist .profile-body>.ev-btn,.ix-chapter>.ev-btn{display:block;margin:auto}
-.ix-artist .ix-end{padding:20px;background:linear-gradient(90deg,#65233966,#16426144);font:italic 26px Georgia,serif}
+.ix-artist .ix-end{padding:20px 0;background:none;font:italic 26px Georgia,serif}
 @media(max-width:700px){
 .ev-row .ev-copy{grid-template-columns:1fr;gap:14px;padding:20px}
 .ix-intro,.ix-step,.ix-work{grid-template-columns:1fr;gap:12px}
 .ix-reverse>img{order:0}.ix-artist .profile-body{font-size:14px}
 .ix-artist .profile-bar{gap:4px}.ix-artist .profile-bar:before{font-size:9px}
+}
+
+/* 2.1 — карточки направлений */
+.artist-list .artist{
+ padding:0;gap:0;align-items:stretch;border:0;
+ background:linear-gradient(#060b12aa,#080b11cc),url("assets/events-stars.webp") center/cover,#090e15;
+}
+.artist-list .artist-info{
+ align-self:center;box-sizing:border-box;padding:clamp(22px,3vw,54px);
+ overflow-wrap:anywhere;
+}
+@media(min-width:651px){
+ .artist-list .artist-photo{height:100%;min-height:0;object-fit:cover}
 }
