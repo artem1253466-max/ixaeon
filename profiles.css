@@ -45,3 +45,42 @@ dialog.ix-profile.ev-modal{box-sizing:border-box;width:min(1080px,94vw);max-heig
 .ev-modal .profile-body>.ev-btn{display:block;margin:auto}
 @media(max-width:650px){.ev-info,.ev-team{grid-template-columns:1fr}.ev-copy{width:100%}.ev-thumbs button{aspect-ratio:1.2}.ev-frame{height:32svh}.ev-row{padding-block:26px}}
 @media(prefers-reduced-motion:reduce){.ev-mosaic img{transition:none}}
+
+/* IXÆON profiles v2 */
+.ev-row{border:0}
+.ev-row .ev-copy{box-sizing:border-box;width:100%;margin:0;padding:clamp(22px,2vw,36px) 9%;display:grid;grid-template-columns:1.55fr 1fr;gap:6%;align-items:center;background:linear-gradient(100deg,#080a10fa,#0a0c13cf),var(--ix-cover,none) center/cover,#10151e}
+[data-events=past] .ev-copy{--ix-cover:url("assets/events-past-hero.webp")}
+[data-events=upcoming] .ev-copy{--ix-cover:url("assets/events-upcoming-hero.webp")}
+.ev-copy h3,.ev-copy h2{margin:6px 0}.ev-copy p{margin:0}.ev-copy .ev-more{margin-top:12px}
+dialog.ix-profile{scrollbar-width:none;overflow-y:auto;overflow-x:hidden;color:#f0e9e3}
+dialog.ix-profile::-webkit-scrollbar{display:none}
+dialog.ix-profile:is(.ev-modal,.ix-artist){width:min(1080px,94vw);max-height:92dvh;box-sizing:border-box;padding:0 clamp(16px,3vw,42px) 28px;background:linear-gradient(#060b12bf,#080b11da),url("assets/events-stars.webp") center/cover,#090e15;overflow-wrap:anywhere}
+.ix-profile:is(.ev-modal,.ix-artist) .profile-bar{position:sticky;top:0;z-index:5;padding:8px 0;margin:0;align-items:center;background:linear-gradient(#080c13fa,#080c13da 80%,transparent)}
+.ix-profile .profile-close{line-height:1;width:44px;height:44px}
+.ix-artist .profile-bar:before{content:'ARTIST PROFILE';order:1;margin-left:auto;font:11px Arial;letter-spacing:.15em}
+.ix-artist .profile-close{order:2;margin:0}
+.ix-profile.ev-modal .ev-stage{background:#02040885}
+.ix-artist .profile-body{font:400 15px/1.6 Manrope,Arial,sans-serif}
+.ix-artist .profile-body h2{font:400 clamp(32px,4vw,56px)/1.04 'Cormorant Garamond',Georgia,serif;margin:10px 0}
+.ix-intro,.ix-work,.ix-step{display:grid;grid-template-columns:39% 1fr;gap:4%;align-items:center;padding:12px 0}
+.ix-work{grid-template-columns:30% 1fr;color:inherit;text-decoration:none}
+.ix-work:hover h4,.ix-chapter summary:hover h4{color:var(--accent,#bddbed)}
+:is(.ix-intro,.ix-work,.ix-step)>div:only-child{grid-column:1/-1}
+:is(.ix-intro,.ix-work,.ix-step)>img{width:100%;aspect-ratio:2.35;object-fit:cover;display:block}
+.ix-intro>img{aspect-ratio:1.45;object-position:50% 35%}
+.ix-reverse{grid-template-columns:1fr 39%}.ix-reverse>img{order:2}
+.ix-artist .ix-section{font:500 clamp(26px,3vw,36px)/1.15 'Cormorant Garamond',Georgia,serif;margin:32px 0 12px}
+.ix-artist h4{font-size:1.26em;font-weight:500;margin:2px 0}
+.ix-artist .profile-body p{margin:6px 0 12px}
+.ix-chapter summary{list-style:none;cursor:pointer}.ix-chapter summary::-webkit-details-marker{display:none}
+.ix-fold,.ix-chapter[open] .ix-expand{display:none}.ix-chapter[open] .ix-fold{display:inline}
+.ix-chapter[open]{background:linear-gradient(#050b14ed,#050b14a6),url('assets/bio-sky.webp') center/cover,#050b14}
+.ix-chapter>p.profile-description{padding:16px 6%;line-height:1.75}
+.ix-artist .profile-body>.ev-btn,.ix-chapter>.ev-btn{display:block;margin:auto}
+.ix-artist .ix-end{padding:20px;background:linear-gradient(90deg,#65233966,#16426144);font:italic 26px Georgia,serif}
+@media(max-width:700px){
+.ev-row .ev-copy{grid-template-columns:1fr;gap:14px;padding:20px}
+.ix-intro,.ix-step,.ix-work{grid-template-columns:1fr;gap:12px}
+.ix-reverse>img{order:0}.ix-artist .profile-body{font-size:14px}
+.ix-artist .profile-bar{gap:4px}.ix-artist .profile-bar:before{font-size:9px}
+}
