@@ -8,16 +8,107 @@ const link=(type,id,label,cls='profile-link')=>{const a=el('a',cls,label);a.href
 window.IXAEONProfiles={artists,projects,projectsFor,link};
 const dialog=el('dialog','ix-profile');dialog.id='ix-profile';dialog.setAttribute('aria-labelledby','ix-profile-title');
 const bar=el('div','profile-bar'),back=el('button','profile-back','← Назад'),close=el('button','profile-close','×'),body=el('div','profile-body');back.type=close.type='button';close.setAttribute('aria-label','Закрыть профиль');bar.append(back,close);dialog.append(bar,body);document.body.append(dialog);
+// IXÆON Events. Добавляйте записи в IXAEON_PROJECTS (projects.js).
+// {id:'event-001',status:'upcoming',title:'Название',date:'2027-05-01',venue:'Площадка',
+// format:'Формат',directions:['scene'],summary:'Тезис',description:'Полный текст',
+// artistIds:['artist-001'],roles:{'artist-001':'Роль'},image:'assets/photo.webp',
+// media:[{src:'assets/photo.webp',alt:'Подпись'},{type:'video',src:'assets/movie.mp4',poster:'assets/poster.webp'}]}
+// Для архива смените status на 'past', сохранив id. Адрес #project/event-001.
+const isEvent=p=>['past','upcoming'].includes(p?.status);
+const people=p=>artists.filter(x=>p.artistIds?.includes(x.id));
+const names={'scene':'Scene','music':'Music','media-art':'Media Art','visual-art':'Visual Art'};
+const directions=p=>(p.directions||[]).map(x=>names[x]||x).join(', ');
+function dateLabel(p){
+ if(!p.date)return '';
+ if(!/^\d{4}-\d\d-\d\d$/.test(p.date))return p.date;
+ return p.date.split('-').reverse().join('.');
+}
+function mediaOf(p){
+ const m=(p.media||[]).map(x=>typeof x==='string'?{src:x}:x).filter(x=>x?.src);
+ if(p.image&&!m.some(x=>x.src===p.image))m.unshift({src:p.image});
+ return m;
+}
+function picture(src,alt=''){const img=el('img');img.src=src;img.alt=alt;return img}
+function control(label,text,fn){
+ const b=el('button','ev-btn',text);b.type='button';b.setAttribute('aria-label',label);b.onclick=fn;return b
+}
+function gallery(p){
+ const items=mediaOf(p);if(!items.length)return;
+ const wrap=el('div','ev-gallery'),stage=el('div','ev-stage'),frame=el('div','ev-frame'),count=el('span','ev-count'),thumbs=el('div','ev-thumbs'),dots=el('div','ev-dots');
+ let index=0;
+ function show(i){
+  index=(i+items.length)%items.length;
+  const item=items[index];let content;
+  if(item.type==='video'){content=el('video');content.controls=true;content.playsInline=true;content.preload='metadata';content.src=item.src;if(item.poster)content.poster=item.poster;content.setAttribute('aria-label',item.alt||p.title)}
+  else content=picture(item.src,item.alt||p.title);
+  frame.replaceChildren(content);
+  count.textContent=[index+1,items.length].map(n=>String(n).padStart(2,'0')).join(' / ');
+  [...thumbs.children].forEach((b,n)=>b.setAttribute('aria-pressed',String(n===index)));
+  [...dots.children].forEach((dot,n)=>dot.classList.toggle('on',n===index));
+  dots.hidden=item.type==='video';
+ }
+ stage.append(frame,count);wrap.append(stage);
+ if(items.length>1){
+  stage.append(control('Предыдущий кадр','‹',()=>show(index-1)),control('Следующий кадр','›',()=>show(index+1)),dots);
+  items.forEach((m,i)=>{
+   const b=control('Открыть '+(m.type==='video'?'видео ':'фото ')+(i+1),'',()=>show(i));
+   const src=m.type==='video'?m.poster:m.src;if(src)b.append(picture(src));if(m.type==='video')b.append(el('span','','▶'));
+   thumbs.append(b);dots.append(el('i'));
+  });wrap.append(thumbs);
+ }
+ show(0);body.append(wrap)
+}
+function renderEvent(p,title){
+ body.append(el('div','profile-kicker','IXÆON / EVENT PROFILE'));
+ gallery(p);
+ body.append(el('p','ev-meta',[dateLabel(p),p.venue,directions(p)].filter(Boolean).join(' / ')),title);
+ if(p.summary)body.append(el('p','',p.summary));
+ const grid=el('div','ev-info'),about=el('div'),info=el('div');
+ if(p.description)about.append(el('h3','','О проекте'),el('p','profile-description',p.description));
+ info.append(el('h3','','Информация'));
+ for(const [key,value] of [['Дата проведения',dateLabel(p)],['Площадка',p.venue],['Формат',p.format],['Направление',directions(p)]])if(value)info.append(el('p','',key+' — '+value));
+ grid.append(about,info);body.append(grid);
+ const team=el('div','ev-team');
+ for(const a of people(p)){
+  const card=link('artist',a.id,'','ev-person');
+  if(a.image)card.append(picture(a.image));
+  card.append(el('strong','',a.name),el('span','',p.roles?.[a.id]||a.specialization||''),el('span','','Биография ↗'));team.append(card);
+ }
+ if(team.children.length)body.append(el('h3','','PEOPLE BEHIND THE ART.'),team);
+ body.append(control('Закрыть мероприятие','Закрыть мероприятие ×',closeAll));
+}
+function renderList(){
+ const list=document.getElementById('event-list');if(!list)return;
+ const status=document.body.dataset.events;
+ const rows=projects.filter(p=>isEvent(p)&&p.status===status).sort((a,b)=>(status==='past'?-1:1)*String(a.date||'').localeCompare(String(b.date||'')));
+ if(!rows.length)return;
+ list.replaceChildren();
+ for(const p of rows){
+  const block=el('article','ev-row'),copy=el('div','ev-copy'),media=mediaOf(p),pics=media.filter(m=>m.type!=='video'||m.poster).slice(0,3);
+  if(pics.length){
+   const mosaic=link('project',p.id,'','ev-mosaic count-'+pics.length);
+   mosaic.setAttribute('aria-label','Открыть мероприятие '+p.title);
+   for(const m of pics){const box=el('span');box.append(picture(m.type==='video'?m.poster:m.src,m.alt||''));mosaic.append(box)}
+   block.append(mosaic);
+  }
+  const heading=el('h2');heading.append(link('project',p.id,p.title,'ev-title'));
+  copy.append(el('div','ev-meta',[dateLabel(p),p.venue].filter(Boolean).join(' / ')),heading,el('p','',p.summary||p.description||''));
+  const team=people(p);
+  if(team.length){copy.append(el('h3','','Участники'));team.forEach(a=>copy.append(link('artist',a.id,a.name,'ev-artist')))}
+  copy.append(link('project',p.id,media.length?'Фото и видеоматериалы ↗':'Подробнее ↗','ev-more'));block.append(copy);list.append(block);
+ }
+}
+
 let opener=null, scrollY=0, oldOverflow='', active=false;
 const base=()=>location.pathname+location.search;
 function route(){const m=location.hash.match(/^#(artist|project)\/(.+)$/);if(!m)return null;try{const id=decodeURIComponent(m[2]);return {type:m[1],id,item:lookup(m[1],id)}}catch{return null}}
 function depth(){return history.state?.ixProfile?.base===base()?history.state.ixProfile.depth:0}
-function render(){const r=route();if(!r){if(dialog.open)dialog.close();return}if(!active){opener=document.activeElement;scrollY=window.scrollY;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';active=true}body.replaceChildren();const a=r.item;body.append(el('div','profile-kicker',r.type==='artist'?'ARTIST / IXÆON':'PROJECT / IXÆON'));const title=el('h2','',a?(r.type==='artist'?a.name:a.title):'Профиль пока недоступен');title.id='ix-profile-title';title.tabIndex=-1;body.append(title);if(a){if(a.image){const img=el('img','profile-image');img.src=a.image;img.alt=r.type==='artist'?a.name:a.title;body.append(img)}if(a.specialization)body.append(el('p','artist-role',a.specialization));body.append(el('p','profile-description',a.biography||a.description||''));const related=r.type==='artist'?projectsFor(a.id):artists.filter(x=>a.artistIds?.includes(x.id));if(related.length){body.append(el('h3','',r.type==='artist'?'Проекты':'Артисты'));const group=el('div','profile-related');related.forEach(x=>group.append(link(r.type==='artist'?'project':'artist',x.id,(x.title||x.name)+' ↗')));body.append(group)}}else body.append(el('p','','Запись с этим идентификатором отсутствует в базе.'));back.hidden=depth()<2;if(!dialog.open)dialog.showModal();dialog.scrollTop=0;title.focus({preventScroll:true})}
+function render(){const r=route();if(!r){if(dialog.open)dialog.close();return}if(!active){opener=document.activeElement;scrollY=window.scrollY;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';active=true}body.replaceChildren();const a=r.item;const eventMode=r.type==='project'&&isEvent(a);dialog.classList.toggle('ev-modal',eventMode);if(!eventMode)body.append(el('div','profile-kicker',r.type==='artist'?'ARTIST / IXÆON':'PROJECT / IXÆON'));const title=el('h2','',a?(r.type==='artist'?a.name:a.title):'Профиль пока недоступен');title.id='ix-profile-title';title.tabIndex=-1;if(eventMode)renderEvent(a,title);else {body.append(title);if(a){if(a.image){const img=el('img','profile-image');img.src=a.image;img.alt=r.type==='artist'?a.name:a.title;body.append(img)}if(a.specialization)body.append(el('p','artist-role',a.specialization));body.append(el('p','profile-description',a.biography||a.description||''));const related=r.type==='artist'?projectsFor(a.id):artists.filter(x=>a.artistIds?.includes(x.id));if(related.length){body.append(el('h3','',r.type==='artist'?'Проекты':'Артисты'));const group=el('div','profile-related');related.forEach(x=>group.append(link(r.type==='artist'?'project':'artist',x.id,(x.title||x.name)+' ↗')));body.append(group)}}else body.append(el('p','','Запись с этим идентификатором отсутствует в базе.'));}back.hidden=depth()<2;if(!dialog.open)dialog.showModal();dialog.scrollTop=0;title.focus({preventScroll:true})}
 function open(type,id){if(location.hash===hash(type,id)&&dialog.open)return;const d=depth();history.pushState({ixProfile:{base:base(),depth:d?d+1:route()?1:1}},'',hash(type,id));render()}
 function closeAll(){const d=depth();if(d){history.go(-d)}else{history.replaceState(null,'',base());render()}}
-back.addEventListener('click',()=>{if(depth()>1)history.back()});close.addEventListener('click',closeAll);dialog.addEventListener('cancel',e=>{e.preventDefault();closeAll()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeAll()}});dialog.addEventListener('close',()=>{if(!active)return;active=false;document.body.style.overflow=oldOverflow;window.scrollTo(0,scrollY);if(opener?.isConnected)opener.focus({preventScroll:true})});
+back.addEventListener('click',()=>{if(depth()>1)history.back()});close.addEventListener('click',closeAll);dialog.addEventListener('cancel',e=>{e.preventDefault();closeAll()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeAll()}});dialog.addEventListener('close',()=>{if(!active)return;body.replaceChildren();active=false;document.body.style.overflow=oldOverflow;window.scrollTo(0,scrollY);if(opener?.isConnected)opener.focus({preventScroll:true})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#artist/"],a[href^="#project/"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const m=a.getAttribute('href').match(/^#(artist|project)\/(.+)$/);if(!m)return;let id;try{id=decodeURIComponent(m[2])}catch{return}e.preventDefault();open(m[1],id)});
 // Direct entry gets a clean underlying history entry, so close always returns to the page.
 if(route()&&!depth()){const h=location.hash;history.replaceState(null,'',base());history.pushState({ixProfile:{base:base(),depth:1}},'',h)}
-window.addEventListener('popstate',render);window.addEventListener('hashchange',()=>{if(route()&&!dialog.open&&!depth()){history.replaceState({ixProfile:{base:base(),depth:1}},'',location.href)}render()});render();
+renderList();window.addEventListener('popstate',render);window.addEventListener('hashchange',()=>{if(route()&&!dialog.open&&!depth()){history.replaceState({ixProfile:{base:base(),depth:1}},'',location.href)}render()});render();
 })();
