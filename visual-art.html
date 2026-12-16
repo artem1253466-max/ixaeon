@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Visual Art — IXÆON</title><link rel="stylesheet" href="disciplines.css"><script defer src="artists.js"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js"></script><script defer src="profiles.js"></script><script defer src="disciplines.js"></script>
+<style>
+/* About header — local Visual Art override; shared CSS and JS unchanged. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
+body[data-direction="visual-art"] .hero{padding-top:calc(2 * clamp(18px,2vw,32px) + clamp(28px,2.7vw,47px))}
+.site-header.about-header{position:fixed;top:0;left:0;right:0;z-index:10;height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,4vw,70px);gap:0;background:transparent;transition:background .25s ease,backdrop-filter .25s ease;font:14px Manrope,Arial,sans-serif;color:#f0e9e3}
+.site-header.about-header.scrolled{background:rgba(0,0,0,.1);backdrop-filter:blur(4px)}
+.about-header .brand{display:flex;align-items:center;gap:20px;font:inherit;letter-spacing:normal}
+.about-header .brand img{width:62px;height:62px;object-fit:contain;border-radius:50%}
+.about-header .brand small{border-left:1px solid #ffffff26;padding-left:20px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;max-width:180px}
+.about-header .nav-button{display:block;background:none;border:0;letter-spacing:.16em;text-transform:uppercase;padding:14px 0;cursor:pointer}
+.about-header .nav-button span{margin-left:12px}
+.site-header.about-header nav{display:none;position:absolute;right:0;top:100%;width:min(420px,100vw);background:rgba(8,8,9,.93);border:1px solid #ffffff26;padding:24px clamp(20px,4vw,70px);box-shadow:0 20px 60px #0008;max-height:calc(100dvh - 76px);overflow:auto;font:14px Manrope,Arial,sans-serif;text-transform:none}
+.site-header.about-header nav.is-open{display:block}
+.site-header.about-header nav a{display:block;padding:13px 0;border-bottom:1px solid #ffffff26;font-size:16px}
+.site-header.about-header nav a[aria-current]:after{display:none}
+.about-header button:focus-visible,.about-header a:focus-visible{outline:2px solid #83b8d5;outline-offset:-4px}
+@media(max-width:700px){.site-header.about-header{height:64px}.about-header .brand img{width:52px;height:52px}.about-header .brand small{display:none}.site-header.about-header nav{max-height:calc(100dvh - 64px)}}
+/* Direction-specific palette; shared layout unchanged. Provisional hero placement. */
+body[data-direction="visual-art"]{--base:#080e14;--ink:#eee0d5;--muted:#d0c4bd;--accent:#db6950;--warm:#a83b2d;--cool:#81b6d1;--hero:url('visual-art-hero.webp')}
+body[data-direction="visual-art"] .hero{background-color:var(--base);background-image:linear-gradient(90deg,var(--base) 0%,var(--base) 23%,transparent 55%),var(--hero);background-size:100% 100%,76% auto;background-position:center,right center;background-repeat:no-repeat}
+body[data-direction="visual-art"] .hero h1{font-size:clamp(54px,5.65vw,130px);white-space:nowrap}
+body[data-direction="visual-art"] .people-art{background:#080e14}
+@media(max-width:650px){body[data-direction="visual-art"] .hero{background-image:var(--hero);background-size:auto 62%;background-position:64% top}body[data-direction="visual-art"] .hero h1{font-size:clamp(36px,9.2vw,72px)}body[data-direction="visual-art"] .hero:before{background:linear-gradient(180deg,#080e1440 0%,transparent 25%,#080e1410 42%,#080e14 64%)}body[data-direction="visual-art"] .hero{background-color:#080e14}}
+</style>
+</head>
+<body data-direction="visual-art" data-artwork-ratio="2.369811320754717">
+<header class="site-header about-header"><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button nav-toggle" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Навигация"><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html" aria-current="page">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
+<main><section class="hero" aria-labelledby="direction-title">
+<div class="hero-copy"><div class="eyebrow">01 / DISCIPLINES</div><h1 id="direction-title">VISUAL ART</h1><p class="tagline">Art in Oscillation</p><div class="small-rule" aria-hidden="true"></div><p class="description">Визуальные формы, создающие новые пространства восприятия. На пересечении изобразительного искусства, инсталляций и экспериментальных медиа.</p></div></section>
+<section class="people" aria-labelledby="people-title"><div class="people-art" aria-hidden="true"></div><div class="people-content"><div class="eyebrow">02 / ЛЮДИ И ПРОЕКТЫ</div><h2 id="people-title">PEOPLE BEHIND <em>THE ART.</em></h2><div class="small-rule" aria-hidden="true"></div><div id="artist-list" class="artist-list" hidden></div><div id="empty-state" class="empty-state"><p>Soon, you’ll see the world through their eyes.</p></div></div></section></main>
+
+<script>
+const visualArtHeader = document.querySelector(".about-header");
+function syncVisualArtHeader(){visualArtHeader.classList.toggle("scrolled",window.scrollY>10)}
+window.addEventListener("scroll",syncVisualArtHeader,{passive:true});syncVisualArtHeader();
+</script>
+</body></html>
