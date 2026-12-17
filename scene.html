@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scene — IXÆON</title><link rel="stylesheet" href="disciplines.css?v=4"><script defer src="artists.js?v=4"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js?v=4"></script><script defer src="profiles.js?v=4"></script><script defer src="disciplines.js?v=4"></script>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Scene — IXÆON</title><link rel="stylesheet" href="disciplines.css?v=4.1"><script defer src="artists.js?v=4"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js?v=4"></script><script defer src="profiles.js?v=4"></script><script defer src="disciplines.js?v=4"></script>
 <style>
 /* About header — local Scene override; shared CSS and JS unchanged. */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
@@ -18,6 +18,50 @@ body[data-direction="scene"] .hero{padding-top:calc(2 * clamp(18px,2vw,32px) + c
 .about-header button:focus-visible,.about-header a:focus-visible{outline:2px solid #83b8d5;outline-offset:-4px}
 @media(max-width:700px){.site-header.about-header{height:64px}.about-header .brand img{width:52px;height:52px}.about-header .brand small{display:none}.site-header.about-header nav{max-height:calc(100dvh - 64px)}}
 </style>
+<style>
+body[data-direction] .people-content{max-width:none;padding-inline:0}
+.people-content>:is(.eyebrow,h2,.small-rule,#empty-state){margin-left:var(--gutter)}
+#artist-list{display:block;--s:3vw}
+#artist-list[hidden]{display:none}
+
+.band{display:flex;margin:auto;align-items:stretch}
+#artist-list .artist{position:relative;cursor:pointer;flex:none;min-height:17vw;display:grid;grid-template-columns:45% 55%;grid-template-rows:auto;gap:0;align-items:stretch;clip-path:polygon(var(--lt) 0,calc(100% - var(--rt)) 0,calc(100% - var(--rb)) 100%,var(--lb) 100%);font-size:clamp(12px,.85vw,18px)}
+#artist-list .flip .artist{grid-template-columns:55% 45%}
+#artist-list .artist .artist-info{align-self:center;padding:1.15vw calc(var(--s) + .42vw) 1.15vw .3vw}
+#artist-list .flip .artist .artist-info{padding-inline:calc(var(--s) + .42vw) .3vw}
+#artist-list .artist h3{font-size:clamp(23px,1.9vw,48px)}
+#artist-list .artist .artist-photo{height:100%;aspect-ratio:auto;order:0;mask-image:linear-gradient(100deg,black 69%,transparent 93%)}
+#artist-list .flip .artist .artist-photo{order:2;mask-image:linear-gradient(280deg,black 69%,transparent 93%)}
+#artist-list .artist .artist-photo:before{transform-origin:right center}
+#artist-list .flip .artist .artist-photo:before{transform-origin:left center}
+#artist-list .artist::before{scale:1;transition:scale .65s ease}
+#artist-list .flip .artist:before{transform:scaleY(-1)}
+#artist-list .flip .artist:nth-child(even):before{transform:scale(-1)}
+@media(prefers-reduced-motion:no-preference){#artist-list .artist:hover::before{scale:1.025}}
+@media(max-width:899px){
+#artist-list .band{width:100%!important;display:block}
+#artist-list .band .artist{width:100%!important;margin:0!important;min-height:260px;clip-path:polygon(0 0,97% 0,100% 100%,3% 100%)}
+#artist-list .band .artist .artist-info{padding:18px 4vw}
+
+}
+body[data-direction] .people-content{padding:0}
+#artist-list{margin:0;--s:4.7vw}
+.chapter{display:flex;flex-direction:column;justify-content:center;flex:none;padding:1.6vw 0 1.6vw var(--gutter);min-width:0}
+.chapter h2{font-size:3.64vw}
+.chapter .small-rule{margin-bottom:0;width:10vw}
+
+#artist-list .artist .artist-info{padding-right:calc(var(--rt) + var(--rb) + .55vw)}
+#artist-list .flip .artist .artist-info{padding-inline:calc(var(--lt) + var(--lb) + .55vw) .3vw}
+@media(max-width:899px){.chapter{width:100%!important;padding-block:28px}.chapter h2{font-size:7vw}#artist-list .band .artist .artist-info{padding:18px 4vw}}
+
+#artist-list.artist-list:not([hidden]){display:block!important}
+.people-content:has(#artist-list[hidden]){padding-block:3vw}
+.chapter{align-items:flex-end;padding-inline:0 var(--gutter)}
+@media(max-width:899px){
+ #artist-list .band:first-child{display:flex;flex-direction:column}
+ .chapter{order:-1;align-items:flex-start;padding-inline:var(--gutter)}
+}
+</style>
 </head>
 <body data-direction="scene">
 <header class="site-header about-header"><a class="brand" href="index.html" aria-label="IXÆON — главная"><img src="assets/icon.webp" alt="IXÆON"><small>Independent interdisciplinary production</small></a><button class="nav-button nav-toggle" id="navButton" aria-expanded="false" aria-controls="navigation">Navigation <span aria-hidden="true">☰</span></button><nav id="navigation" aria-label="Навигация"><a href="index.html">Home</a><a href="about.html">About</a><a href="biography.html">Biography</a><a href="scene.html" aria-current="page">Scene</a><a href="media-art.html">Media Art</a><a href="music.html">Music</a><a href="visual-art.html">Visual Art</a><a href="upcoming-events.html">Upcoming Events</a><a href="past-events.html">Past Events</a><a href="contacts.html">Contacts</a></nav></header>
@@ -29,5 +73,49 @@ body[data-direction="scene"] .hero{padding-top:calc(2 * clamp(18px,2vw,32px) + c
 const sceneHeader = document.querySelector(".about-header");
 function syncSceneHeader(){sceneHeader.classList.toggle("scrolled",window.scrollY>10)}
 window.addEventListener("scroll",syncSceneHeader,{passive:true});syncSceneHeader();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+(()=>{
+const grid=document.querySelector('#artist-list'),cards=[...grid.children];
+const title=document.createElement('div');title.className='chapter';
+if(!cards.length)return;
+title.append(...document.querySelectorAll('.people-content>.eyebrow,#people-title,.people-content>.small-rule'));
+cards.splice(2,0,title);
+const key='ix-scene-C-'+cards.length;
+
+function draw(plan){
+ try{sessionStorage.setItem(key,JSON.stringify(plan))}catch{}
+ grid.replaceChildren();let i=0;
+ plan.forEach((cap,r)=>{
+ const row=document.createElement('div'),count=Math.min(cap,cards.length-i);
+ row.className='band'+(r%2?' flip':'');row.dataset.capacity=cap;
+ row.style.width=count/cap*100+'%';
+ const cuts=[[4.2,-4.4,5.1,0],[-5.7,4.2,-3.6,4],[4.4,-5.2,3.1,-4.8],[5.3,3.5,-4.4,5.6]][r%4];
+ for(let j=0;j<count;j++){
+ let el=cards[i++],first=j===0,last=j===count-1;
+ const a=cuts[j],b=cuts[j+1],l=first?0:Math.abs(a)/2,h=last?0:Math.abs(b)/2;
+ el.style.width='calc('+100/count+'% + '+(l+h)+'vw)';
+ el.style.marginInline=-l+'vw '+(-h)+'vw';
+ const z=first?'0px':'-0.8px';
+ Object.entries({lt:a<0?-a+'vw':z,lb:a>0?a+'vw':z,rt:b>0?b+'vw':'0px',rb:b<0?-b+'vw':'0px'}).forEach(([k,v])=>el.style.setProperty('--'+k,v));
+ row.append(el)
+ }
+ grid.append(row)
+ })
+}
+
+let saved;
+try{saved=JSON.parse(sessionStorage.getItem(key))}catch{}
+const first=Math.min(3,cards.length);
+const plan=[first];
+for(let left=cards.length-first;left>0;){
+ const n=plan.length>1&&plan.at(-1)===plan.at(-2)?5-plan.at(-1):(Math.random()<0.5?2:3);
+ plan.push(n);left-=n;
+}
+const valid=Array.isArray(saved)&&saved[0]===first&&saved.every(n=>n===2||n===3)&&saved.reduce((a,b)=>a+b,0)>=cards.length&&saved.slice(0,-1).reduce((a,b)=>a+b,0)<cards.length;
+draw(valid?saved:plan);
+})();
+});
 </script>
 </body></html>
