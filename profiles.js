@@ -105,7 +105,7 @@ const base=()=>location.pathname+location.search;
 function route(){const m=location.hash.match(/^#(artist|project)\/(.+)$/);if(!m)return null;try{const id=decodeURIComponent(m[2]);return {type:m[1],id,item:lookup(m[1],id)}}catch{return null}}
 function depth(){return history.state?.ixProfile?.base===base()?history.state.ixProfile.depth:0}
 function renderArtist(a,title){
- const hero=el('div','ix-intro'),bio=el('div');
+ const hero=el('div','ix-intro'),bio=el('div');hero.setAttribute('data-dir',a.directions?.[0] || document.body.dataset.direction || 'scene');
  if(a.image)hero.append(picture(a.image,a.name));
  bio.append(el('div','profile-kicker','PEOPLE BEHIND THE ART'),title);
  if(a.specialization)bio.append(el('strong','',a.specialization));
