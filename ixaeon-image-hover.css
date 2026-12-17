@@ -1,0 +1,8 @@
+/* IXÆON / standard image hover.
+   Assign .ix-image-zoom to a clickable visual card, set --zoom-image,
+   optionally override --zoom-size and --zoom-position.
+   Keep the content in the card, separate from the background layer. */
+.ix-image-zoom{position:relative;isolation:isolate;overflow:hidden}
+.ix-image-zoom::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:var(--zoom-image,none);background-size:var(--zoom-size,cover);background-position:var(--zoom-position,center);background-repeat:no-repeat;transform:scale(1);transition:transform .65s ease}
+.ix-image-zoom:hover::before{transform:scale(1.025)}
+@media(prefers-reduced-motion:reduce){.ix-image-zoom::before{transition:none!important}.ix-image-zoom:hover::before{transform:none}}
