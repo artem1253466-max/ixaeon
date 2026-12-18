@@ -7,7 +7,123 @@ const hash=(type,id)=>'#'+type+'/'+encodeURIComponent(id);
 const link=(type,id,label,cls='profile-link')=>{const a=el('a',cls,label);a.href=hash(type,id);return a};
 window.IXAEONProfiles={artists,projects,projectsFor,link};
 const dialog=el('dialog','ix-profile');dialog.id='ix-profile';dialog.setAttribute('aria-labelledby','ix-profile-title');
-const bar=el('div','profile-bar'),back=el('button','profile-back','← Назад'),close=el('button','profile-close','×'),body=el('div','profile-body');back.type=close.type='button';close.setAttribute('aria-label','Закрыть профиль');bar.append(back,close);dialog.append(bar,body);document.body.append(dialog);
+const bar=el('div','profile-bar'),back=el('button','profile-back','← Назад'),close=el('button','profile-close','×'),body=el('div','profile-body');back.type=close.type='button';close.setAttribute('aria-label','Закрыть профиль');bar.append(back,close);const scrollArea=el('div','ix-scroll'),toggleArt=el('button','ix-art-switch','Фоны');
+toggleArt.type='button';
+toggleArt.setAttribute('aria-label','Анимация и тематические фоны');
+bar.insertBefore(toggleArt,close);
+scrollArea.append(bar,body);
+dialog.append(scrollArea);
+const preference='ixaeon.profileBackgrounds';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let enabled=true,revision=0;
+try{enabled=localStorage.getItem(preference)!=='off'}catch{}
+const artFiles={
+ scene:'scene-people.webp',music:'music-people.webp','media-art':'media-art-people.webp','visual-art':'visual-art-people.webp',
+ upcoming:'assets/events-upcoming.webp',past:'assets/events-past.webp'
+};
+// IXÆON — same timing as the approved comparison. Animate the artwork only.
+const clamp=n=>Math.min(1,Math.max(0,n));
+let frame=0,brushMap;
+const W=512,H=448;
+function makeMap(){
+ const map=new Float32Array(W*H),sin=Math.sin;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const u=x/W,v=y/H,k=v+(.098*sin(4.5*u+.7)-.085*u+.062+.024*sin(u*7+v*5))*4*v*(1-v);
+  const texture=sin(k*524)*.023+sin(k*141)*.03+sin(k*7830)*.019;
+  const edgeNoise=sin(k*977)*.035+sin(k*409)*.035;
+  let time=2;
+  for(let j=0;j<4;j++){
+   const q=j%2?1-u:u,edge=Math.abs(k-(j+.5)/4)/.155+edgeNoise;
+   const at=j*.204+.31*q+.055*edge*edge+sin(k*2040+j)*.017+texture+.027*sin(12*k+3*q)+.045;
+   time=Math.min(time,at+Math.max(0,edge-1)*1.1);
+  }
+  map[y*W+x]=clamp(time/1.055);
+ }
+ return map;
+}
+function brushReveal(layer,img,key){
+ const canvas=document.createElement('canvas'),mask=document.createElement('canvas');
+ const ctx=canvas.getContext('2d'),m=mask.getContext('2d');
+ if(!ctx||!m)return null;
+ mask.width=W;mask.height=H;
+ const pixels=m.createImageData(W,H);
+ if(!brushMap)brushMap=makeMap();
+ canvas.style.cssText='display:block;width:100%;height:100%;position:absolute;inset:0';
+ layer.append(canvas);
+ img.style.visibility='hidden';
+ return t=>{
+  const w=layer.clientWidth,h=layer.clientHeight;
+  if(!w||!h)return;
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const scale=Math.max(w/img.naturalWidth,h/img.naturalHeight);
+  const iw=img.naturalWidth*scale,ih=img.naturalHeight*scale;
+  for(let i=0;i<brushMap.length;i++)pixels.data[4*i+3]=255*clamp((t*1.04-brushMap[i])*28);
+  m.putImageData(pixels,0,0);
+  ctx.globalCompositeOperation='copy';
+  ctx.drawImage(img,(w-iw)*(key==='visual-art' ? .68 : .5),(h-ih)/2,iw,ih);
+  ctx.globalCompositeOperation='destination-in';
+  ctx.drawImage(mask,0,0,w,h);
+ };
+}
+function diagonalReveal(layer){
+ if(!CSS.supports('clip-path','polygon(0 0,100% 0,0 100%)'))return null;
+ const a=[-.18,.245,.535,.821,1.26],b=[-.24,.08,.37,.659,1.1],delay=[.35,.17,0,.51];
+ return t=>{
+  const points=['0% 0%'];
+  for(let j=0;j<4;j++){
+   let z=clamp((t-delay[j])/.49);
+   if(!z)continue;
+   z=z*z*(3-2*z);
+   const lo=j%2?1-z:0,hi=j%2?1:z;
+   const pos=(n,v,offset)=>(100*(a[n]+v*(b[n]-a[n]))+offset)+'% '+(100*v)+'%';
+   const start=pos(j,lo,-.1);
+   points.push(start,pos(j+1,lo,.1),pos(j+1,hi,.1),pos(j,hi,-.1),start,'0% 0%');
+  }
+  layer.style.clipPath=points.length===1?'inset(100%)':'polygon('+points.join(',')+')';
+ };
+}
+function reveal(layer,img,key,token){
+ if(reduced.matches)return;
+ const draw=dialog.classList.contains('ix-artist')?brushReveal(layer,img,key):diagonalReveal(layer);
+ if(!draw)return;
+ const start=performance.now();
+ function step(now){
+  if(token!==revision||!dialog.open||!layer.isConnected)return;
+  const t=clamp((now-start-220)/1350);
+  if(t===1||reduced.matches){
+   layer.style.clipPath='';img.style.visibility='';layer.querySelector('canvas')?.remove();
+   return;
+  }
+  if(now===start||t>0)draw(t);
+  frame=requestAnimationFrame(step);
+ }
+ step(start);
+}
+dialog.addEventListener('close',()=>{cancelAnimationFrame(frame);revision++});
+async function paintProfile(){
+ cancelAnimationFrame(frame);
+ const token=++revision;
+ dialog.querySelector('.ix-art-layer')?.remove();
+ toggleArt.setAttribute('aria-pressed',String(enabled));
+ toggleArt.title=enabled?'Отключить анимацию и оставить звёздное небо':'Включить тематические фоны и анимацию';
+ const key=dialog.dataset.art,src=artFiles[key];
+ if(!enabled||!src)return;
+ const layer=el('div','ix-art-layer'),img=new Image();
+ layer.setAttribute('aria-hidden','true');
+ img.alt='';img.src=src;layer.append(img);
+ try{await img.decode()}catch{return}
+ if(token!==revision||!dialog.open)return;
+ dialog.prepend(layer);
+ reveal(layer,img,key,token);
+}
+toggleArt.addEventListener('click',()=>{
+ enabled=!enabled;
+ try{localStorage.setItem(preference,enabled?'on':'off')}catch{}
+ paintProfile();
+});
+window.addEventListener('storage',e=>{
+ if(e.key===preference){enabled=e.newValue!=='off';if(dialog.open)paintProfile()}
+});document.body.append(dialog);
 // IXÆON Events. Добавляйте записи в IXAEON_PROJECTS (projects.js).
 // {id:'event-001',status:'upcoming',title:'Название',date:'2027-05-01',venue:'Площадка',
 // format:'Формат',directions:['scene'],summary:'Тезис',description:'Полный текст',
@@ -59,7 +175,7 @@ function gallery(p){
  show(0);body.append(wrap)
 }
 function renderEvent(p,title){
- body.append(el('div','profile-kicker','IXÆON / EVENT PROFILE'));
+
  gallery(p);
  body.append(el('p','ev-meta',[dateLabel(p),p.venue,directions(p)].filter(Boolean).join(' / ')),title);
  if(p.summary)body.append(el('p','',p.summary));
@@ -104,8 +220,24 @@ let opener=null, scrollY=0, oldOverflow='', active=false;
 const base=()=>location.pathname+location.search;
 function route(){const m=location.hash.match(/^#(artist|project)\/(.+)$/);if(!m)return null;try{const id=decodeURIComponent(m[2]);return {type:m[1],id,item:lookup(m[1],id)}}catch{return null}}
 function depth(){return history.state?.ixProfile?.base===base()?history.state.ixProfile.depth:0}
+function primaryDirection(item){
+ return item?.directions?.find(key=>Object.prototype.hasOwnProperty.call(names,key));
+}
+function setProfileArt(r){
+ if(r.type==='project'){
+  if(isEvent(r.item))dialog.dataset.art=r.item.status;
+  else delete dialog.dataset.art;
+  return;
+ }
+ const inherited=history.state?.ixProfile?.fromProject;
+ const project=r.type==='artist' && inherited ? lookup('project',inherited) : null;
+ const direction=primaryDirection(r.item)||primaryDirection(project)||document.body.dataset.direction||
+   (r.type==='artist' && r.item ? projectsFor(r.id).map(primaryDirection).find(Boolean) : null);
+ if(r.item && direction)dialog.dataset.art=direction;
+ else delete dialog.dataset.art;
+}
 function renderArtist(a,title){
- const hero=el('div','ix-intro'),bio=el('div');hero.setAttribute('data-dir',a.directions?.[0] || document.body.dataset.direction || 'scene');
+ const hero=el('div','ix-intro'),bio=el('div');hero.setAttribute('data-dir',dialog.dataset.art || '');
  if(a.image)hero.append(picture(a.image,a.name));
  bio.append(el('div','profile-kicker','PEOPLE BEHIND THE ART'),title);
  if(a.specialization)bio.append(el('strong','',a.specialization));
@@ -141,8 +273,8 @@ function renderArtist(a,title){
  body.append(el('p','ix-end','История продолжается'),control('Закрыть профиль','Закрыть ×',closeAll));
 }
 
-function render(){const r=route();if(!r){if(dialog.open)dialog.close();return}if(!active){opener=document.activeElement;scrollY=window.scrollY;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';active=true}body.replaceChildren();const a=r.item;const eventMode=r.type==='project'&&isEvent(a);dialog.classList.toggle('ev-modal',eventMode);const artistMode=!!a&&r.type==='artist';dialog.classList.toggle('ix-artist',artistMode);if(!eventMode&&!artistMode)body.append(el('div','profile-kicker',r.type==='artist'?'ARTIST / IXÆON':'PROJECT / IXÆON'));const title=el('h2','',a?(r.type==='artist'?a.name:a.title):'Профиль пока недоступен');title.id='ix-profile-title';title.tabIndex=-1;if(eventMode)renderEvent(a,title);else if(artistMode)renderArtist(a,title);else {body.append(title);if(a){if(a.image){const img=el('img','profile-image');img.src=a.image;img.alt=r.type==='artist'?a.name:a.title;body.append(img)}if(a.specialization)body.append(el('p','artist-role',a.specialization));body.append(el('p','profile-description',a.biography||a.description||''));const related=r.type==='artist'?projectsFor(a.id):artists.filter(x=>a.artistIds?.includes(x.id));if(related.length){body.append(el('h3','',r.type==='artist'?'Проекты':'Артисты'));const group=el('div','profile-related');related.forEach(x=>group.append(link(r.type==='artist'?'project':'artist',x.id,(x.title||x.name)+' ↗')));body.append(group)}}else body.append(el('p','','Запись с этим идентификатором отсутствует в базе.'));}back.hidden=depth()<2;if(!dialog.open)dialog.showModal();dialog.scrollTop=0;title.focus({preventScroll:true})}
-function open(type,id){if(location.hash===hash(type,id)&&dialog.open)return;const d=depth();history.pushState({ixProfile:{base:base(),depth:d?d+1:route()?1:1}},'',hash(type,id));render()}
+function render(){const r=route();if(!r){if(dialog.open)dialog.close();return}if(!active){opener=document.activeElement;scrollY=window.scrollY;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';active=true}body.replaceChildren();setProfileArt(r);const a=r.item;const eventMode=r.type==='project'&&isEvent(a);dialog.classList.toggle('ev-modal',eventMode);const artistMode=!!a&&r.type==='artist';dialog.classList.toggle('ix-artist',artistMode);if(!eventMode&&!artistMode)body.append(el('div','profile-kicker',r.type==='artist'?'ARTIST / IXÆON':'PROJECT / IXÆON'));const title=el('h2','',a?(r.type==='artist'?a.name:a.title):'Профиль пока недоступен');title.id='ix-profile-title';title.tabIndex=-1;if(eventMode)renderEvent(a,title);else if(artistMode)renderArtist(a,title);else {body.append(title);if(a){if(a.image){const img=el('img','profile-image');img.src=a.image;img.alt=r.type==='artist'?a.name:a.title;body.append(img)}if(a.specialization)body.append(el('p','artist-role',a.specialization));body.append(el('p','profile-description',a.biography||a.description||''));const related=r.type==='artist'?projectsFor(a.id):artists.filter(x=>a.artistIds?.includes(x.id));if(related.length){body.append(el('h3','',r.type==='artist'?'Проекты':'Артисты'));const group=el('div','profile-related');related.forEach(x=>group.append(link(r.type==='artist'?'project':'artist',x.id,(x.title||x.name)+' ↗')));body.append(group)}}else body.append(el('p','','Запись с этим идентификатором отсутствует в базе.'));}back.hidden=depth()<2;if(!dialog.open)dialog.showModal();scrollArea.scrollTop=0;paintProfile();title.focus({preventScroll:true})}
+function open(type,id){if(location.hash===hash(type,id)&&dialog.open)return;const d=depth();history.pushState({ixProfile:{base:base(),depth:d?d+1:1,fromProject:type==='artist' && route()?.type==='project' ? route().id : null}},'',hash(type,id));render()}
 function closeAll(){const d=depth();if(d){history.go(-d)}else{history.replaceState(null,'',base());render()}}
 back.addEventListener('click',()=>{if(depth()>1)history.back()});close.addEventListener('click',closeAll);dialog.addEventListener('cancel',e=>{e.preventDefault();closeAll()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeAll()}});dialog.addEventListener('close',()=>{if(!active)return;body.replaceChildren();active=false;document.body.style.overflow=oldOverflow;window.scrollTo(0,scrollY);if(opener?.isConnected)opener.focus({preventScroll:true})});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#artist/"],a[href^="#project/"]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const m=a.getAttribute('href').match(/^#(artist|project)\/(.+)$/);if(!m)return;let id;try{id=decodeURIComponent(m[2])}catch{return}e.preventDefault();open(m[1],id)});
