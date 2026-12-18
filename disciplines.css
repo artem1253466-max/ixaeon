@@ -91,7 +91,8 @@ body[data-direction] dialog.ix-artist:has(.ix-intro[data-dir="visual-art"]){--pr
 #artist-list .artist-photo.ix-image-zoom{background:none;align-self:stretch}
 #artist-list .artist:hover .artist-photo.ix-image-zoom::before{transform:scale(1.025)}
 @media(prefers-reduced-motion:reduce){
-#artist-list .artist:hover .artist-photo.ix-image-zoom::before{transform:none}
+#artist-list .artist:hover .artist-photo.ix-image-zoom::before{transform:scale(1.025);transition:none!important}
+#artist-list>.artist:hover::before{scale:1.025;transition:none!important}
 }
 @media(min-width:900px){
 #artist-list>.artist:nth-child(4n+2) .artist-photo.ix-image-zoom{
