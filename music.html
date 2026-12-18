@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Music — IXÆON</title><link rel="stylesheet" href="disciplines.css?v=6"><script defer src="artists.js"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js"></script><script defer src="profiles.js"></script><script defer src="disciplines.js?v=6"></script>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Music — IXÆON</title><link rel="stylesheet" href="disciplines.css?v=6.1"><script defer src="artists.js"></script><link rel="stylesheet" href="profiles.css"><script defer src="projects.js"></script><script defer src="profiles.js"></script><script defer src="disciplines.js?v=6"></script>
 <style>
 /* About header — local Music override; shared CSS and JS unchanged. */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap');
@@ -17,12 +17,27 @@ body[data-direction="music"] .hero{padding-top:calc(2 * clamp(18px,2vw,32px) + c
 .site-header.about-header nav a[aria-current]:after{display:none}
 .about-header button:focus-visible,.about-header a:focus-visible{outline:2px solid #83b8d5;outline-offset:-4px}
 @media(max-width:700px){.site-header.about-header{height:64px}.about-header .brand img{width:52px;height:52px}.about-header .brand small{display:none}.site-header.about-header nav{max-height:calc(100dvh - 64px)}}
-/* Direction-specific palette; shared layout unchanged. Provisional hero placement. */
+/* Direction-specific palette; shared layout unchanged. Full bleed hero. */
 body[data-direction="music"]{--base:#080e14;--ink:#eee0d5;--muted:#d0c4bd;--accent:#db6950;--warm:#a83b2d;--cool:#81b6d1;--hero:url('music-hero.webp')}
-body[data-direction="music"] .hero{background-color:var(--base);background-image:linear-gradient(90deg,var(--base) 0%,var(--base) 23%,transparent 55%),var(--hero);background-size:100% 100%,70% auto;background-position:center,right center;background-repeat:no-repeat}
+body[data-direction="music"] .hero{background-color:var(--base);background-image:linear-gradient(90deg,var(--base) 0%,var(--base) 23%,transparent 55%),var(--hero);background-size:100% 100%,cover;background-position:center,76% center;background-repeat:no-repeat}
 body[data-direction="music"] .hero h1{font-size:clamp(54px,6.1vw,130px);white-space:nowrap}
 body[data-direction="music"] .people-art{background:#080e14}
 @media(max-width:650px){body[data-direction="music"] .hero{background-image:var(--hero);background-size:auto 62%;background-position:66% top}body[data-direction="music"] .hero h1{font-size:clamp(36px,10.8vw,72px)}body[data-direction="music"] .hero:before{background:linear-gradient(180deg,#080e1440 0%,transparent 25%,#080e1410 42%,#080e14 64%)}body[data-direction="music"] .hero{background-color:#080e14}}
+
+/* Music — independent silk crops. Keep scale free for hover. */
+body[data-direction="music"] #artist-list>.artist::before{
+  transform:scale(var(--mx,1),var(--my,1));
+  inset:var(--crop,0);
+  background-position:var(--pos,center);
+}
+#artist-list>.artist:nth-child(8n+1){--crop:0 -4% -4% 0;--pos:center 35%}
+#artist-list>.artist:nth-child(8n+2){--mx:-1;--crop:-18% -3% 0 -12%;--pos:center 62%}
+#artist-list>.artist:nth-child(8n+3){--crop:-10% -6% -3% -11%;--pos:left 53%}
+#artist-list>.artist:nth-child(8n+4){--mx:-1;--my:-1;--crop:-1% -6% -12% -3%;--pos:center 64%}
+#artist-list>.artist:nth-child(8n+5){--my:-1;--crop:-17% -5% -6% -8%;--pos:right 38%}
+#artist-list>.artist:nth-child(8n+6){--mx:-1;--my:-1;--crop:-4% 0 -3% -9%;--pos:left center}
+#artist-list>.artist:nth-child(8n+7){--mx:-1;--crop:0 -15% -16% 0;--pos:center top}
+#artist-list>.artist:nth-child(8n+8){--my:-1;--crop:-15% -6% 0 -4%;--pos:left top}
 </style>
 </head>
 <body data-direction="music" data-artwork-ratio="2.369811320754717">
