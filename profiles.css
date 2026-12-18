@@ -97,3 +97,78 @@ dialog.ix-profile:is(.ev-modal,.ix-artist){width:min(1080px,94vw);max-height:92d
 @media(min-width:651px){
  .artist-list .artist-photo{height:100%;min-height:0;object-fit:cover}
 }
+
+/* Artist profiles only */
+dialog.ix-profile.ix-artist .profile-bar{background:transparent}
+
+/* Selected Projects — artist dialogs only */
+@media (min-width: 701px) {
+  .ix-artist .profile-body:has(> .ix-work) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(18px, 2.4vw, 32px);
+  }
+  .ix-artist .profile-body > :not(.ix-work) { grid-column: 1 / -1; }
+  .ix-artist .profile-body > .ix-work {
+    grid-template-columns: 46% minmax(0, 1fr);
+    gap: 5%;
+    padding: 9px 0;
+  }
+  .ix-artist .ix-work > img { aspect-ratio: 2; }
+  .ix-artist .ix-work h4 { line-height: 1.18; }
+  .ix-artist .profile-body > .ix-work p { margin: 4px 0; line-height: 1.35; }
+}
+
+dialog.ix-profile.ix-artist[data-art] .ix-chapter[open]{background:transparent}
+dialog.ix-profile.ev-modal .profile-bar{background:transparent}
+.ev-modal .profile-bar::before{
+  content:"EVENT PROFILE";order:1;margin-left:auto;
+  font:11px Arial;letter-spacing:.15em;
+}
+.ev-modal .profile-close{order:2;margin:0}
+@media(max-width:700px){
+ .ev-modal .profile-bar{gap:4px}
+ .ev-modal .profile-bar::before{font-size:9px}
+}
+
+/* The stationary star field stays behind the artwork and scrolling content. */
+dialog#ix-profile.ix-profile {
+  padding:0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(#060b1273,#080b1199),url("assets/events-stars.webp") center/cover no-repeat,#090e15;
+}
+#ix-profile .ix-scroll{
+  position:relative;max-height:calc(85dvh - 2px);overflow:auto;
+  overscroll-behavior:contain;scrollbar-width:none;
+  padding:clamp(24px,4vw,56px);box-sizing:border-box;
+}
+#ix-profile:is(.ix-artist,.ev-modal) .ix-scroll{
+  max-height:calc(92dvh - 2px);padding:0 clamp(16px,3vw,42px) 28px;
+}
+#ix-profile .ix-scroll::-webkit-scrollbar{display:none}
+#ix-profile .ix-art-layer{position:absolute;inset:0;pointer-events:none}
+#ix-profile .ix-art-layer img{display:block;width:100%;height:100%;object-fit:cover}
+#ix-profile[data-art="visual-art"] .ix-art-layer img{object-position:68% center}
+#ix-profile.ev-modal .ix-art-layer::after{content:"";position:absolute;inset:0;background:#05091266}
+#ix-profile .ix-chapter[open]{background:transparent}
+#ix-profile .profile-bar{justify-content:flex-start}
+#ix-profile .ix-art-switch{
+  display:inline-flex;align-items:center;gap:7px;min-height:40px;
+  padding:0 4px;border:0;background:transparent;color:inherit;
+  font:12px Arial,sans-serif;cursor:pointer;text-shadow:0 1px 3px #000;
+}
+#ix-profile .ix-art-switch::after{
+  content:"";width:26px;height:14px;border:1px solid currentColor;border-radius:20px;
+  background:radial-gradient(circle at 7px center,currentColor 4px,transparent 5px),#090b1199;
+}
+#ix-profile .ix-art-switch[aria-pressed="true"]::after{
+  background:radial-gradient(circle at calc(100% - 7px) center,#101016 4px,transparent 5px),#f0e9e3;
+}
+#ix-profile .ix-art-switch:focus-visible{outline:2px solid currentColor}
+#ix-profile .profile-bar::before{white-space:nowrap}
+@media(max-width:480px){
+  #ix-profile .profile-bar{gap:2px}
+  #ix-profile .profile-back{padding:0 2px;font-size:12px}
+  #ix-profile .ix-art-switch{gap:4px;font-size:11px}
+  #ix-profile .profile-bar::before{font-size:9px;letter-spacing:.06em}
+  #ix-profile .profile-close{width:32px}
+}
